@@ -66,7 +66,7 @@ type LeaveData = {
   demoMode: boolean;
 };
 
-const leaveTypes = ["Sick Leave", "Compassionate Leave", "Unpaid Leave"];
+const leaveTypes = ["Annual Leave", "Sick Leave", "Compassionate Leave", "Unpaid Leave"];
 const tabs = ["Calendar", "My Requests", "Approvals", "Paid Holidays", "Salary Impact"] as const;
 const input = "h-10 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:border-primary/40 focus:ring-2 focus:ring-primary/15";
 const area = `${input} h-24 py-2`;
@@ -78,7 +78,7 @@ export function LeaveWorkspace({ user }: { user: UserSummary }) {
   const [month, setMonth] = useState(() => new Date(`${today()}T00:00:00`));
   const [selectedStart, setSelectedStart] = useState(today());
   const [selectedEnd, setSelectedEnd] = useState(today());
-  const [leaveType, setLeaveType] = useState("Sick Leave");
+  const [leaveType, setLeaveType] = useState("Annual Leave");
   const [reason, setReason] = useState("");
   const [description, setDescription] = useState("");
   const [compassionateLocation, setCompassionateLocation] = useState<CompassionateLocation>("within_qatar");

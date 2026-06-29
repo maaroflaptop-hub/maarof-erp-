@@ -47,7 +47,7 @@ import type {
 } from "@/lib/hr/leave-types";
 
 const leaveTabs = ["Applications", "Approvals", "Job Handover", "Clearance", "Rejoin"] as const;
-const leaveTypes = ["Sick Leave", "Emergency Leave", "Unpaid Leave", "Maternity Leave", "Compassionate Leave", "Other"];
+const leaveTypes = ["Annual Leave", "Sick Leave", "Emergency Leave", "Unpaid Leave", "Maternity Leave", "Compassionate Leave", "Other"];
 const applicationStatuses = ["all", "draft", "submitted", "pending_approval", "approved", "rejected", "cancelled"];
 const approvalStatuses = ["all", "pending", "approved", "rejected"];
 const handoverStatuses = ["all", "pending", "accepted", "cancelled"];
@@ -131,7 +131,7 @@ const rejoinSortOptions: Array<[LeaveRejoinSortKey, string]> = [
 const initialForm: LeaveApplicationFormValues = {
   employee_id: "",
   handover_to_employee_id: "",
-  leave_type: "Sick Leave",
+  leave_type: "Annual Leave",
   start_date: today(),
   end_date: today(),
   balance_before: 30,

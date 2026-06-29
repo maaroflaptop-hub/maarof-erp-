@@ -10,7 +10,7 @@ export default async function HrPage() {
       <PageHeader
         eyebrow="People & HR"
         title="HR leave operations"
-        description="Leave applications, approvals, handovers, clearances, and rejoin tracking."
+        description="Annual planning, leave applications, approvals, handovers, clearances, and rejoin tracking."
       />
       <HrLeaveWorkspace />
     </>
