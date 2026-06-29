@@ -1,0 +1,5 @@
+import { z } from "zod";
+import { authorizeApi } from "@/lib/api/authorize";
+import { createClient } from "@/lib/supabase/server";
+
+export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) { const auth = await authorizeApi("finance.view"); if ("error" in auth) return auth.error; const id = z.string().uuid().safeParse((await context.params).id); if (!id.success) return Response.json({ error: "Invalid receipt" }, { status: 422 }); const supabase = await createClient(); if (!supabase) return Response.json({ error: "Service unavailable" }, { status: 503 }); const { data: receipt } = await supabase.from("expense_receipts").select("storage_path").eq("id", id.data).single(); if (!receipt) return Response.json({ error: "Receipt not found" }, { status: 404 }); const signed = await supabase.storage.from("finance-receipts").createSignedUrl(receipt.storage_path, 60); if (signed.error) return Response.json({ error: signed.error.message }, { status: 400 }); return Response.redirect(signed.data.signedUrl); }

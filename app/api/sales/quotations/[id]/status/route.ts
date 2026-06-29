@@ -1,0 +1,4 @@
+import { z } from "zod";import { authorizeApi } from "@/lib/api/authorize";import { createClient } from "@/lib/supabase/server";
+const schema=z.object({status:z.enum(["draft","sent","accepted","rejected","expired","cancelled"])});
+export async function POST(request:Request,context:{params:Promise<{id:string}>}){const auth=await authorizeApi("sales.update");if("error" in auth)return auth.error;const parsed=schema.safeParse(await request.json().catch(()=>null));if(!parsed.success)return Response.json({error:"Invalid status"},{status:422});const {id}=await context.params;const supabase=await createClient();if(!supabase)return Response.json({error:"Service unavailable"},{status:503});const {data,error}=await supabase.rpc("transition_quotation",{quote_id:id,new_status:parsed.data.status});if(error)return Response.json({error:error.message},{status:400});return Response.json(data);}
+

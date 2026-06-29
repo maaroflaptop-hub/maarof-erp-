@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 24px rgba(15, 23, 42, 0.035);
+}
+
+:root {
+  --background: #f5f7f9;
+  --foreground: #172021;
+  --card: #ffffff;
+  --card-foreground: #172021;
+  --popover: #ffffff;
+  --popover-foreground: #172021;
+  --primary: #0b766f;
+  --primary-foreground: #ffffff;
+  --secondary: #e7f3f1;
+  --secondary-foreground: #0b5c57;
+  --muted: #eef1f3;
+  --muted-foreground: #667476;
+  --accent: #dcf4ef;
+  --accent-foreground: #075c56;
+  --destructive: #dc2626;
+  --border: #e1e7e8;
+  --input: #d8e0e1;
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", "Segoe UI", sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0c1415;
+  --foreground: #eef5f4;
+  --card: #111c1d;
+  --card-foreground: #eef5f4;
+  --popover: #142122;
+  --popover-foreground: #eef5f4;
+  --primary: #39b9ad;
+  --primary-foreground: #062c29;
+  --secondary: #17312f;
+  --secondary-foreground: #9be1da;
+  --muted: #1a2527;
+  --muted-foreground: #91a2a3;
+  --accent: #173a37;
+  --accent-foreground: #a9e8e1;
+  --destructive: #ef4444;
+  --border: #243235;
+  --input: #314144;
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); transition: background-color .2s ease, color .2s ease; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: #bce8e1; color: #084b47; }
+
+.subtle-grid {
+  background-image: linear-gradient(rgba(11,118,111,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(11,118,111,.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .subtle-grid {
+  background-image: linear-gradient(rgba(115,220,208,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(115,220,208,.045) 1px, transparent 1px);
+}
+
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: #cbd5d6 transparent; }

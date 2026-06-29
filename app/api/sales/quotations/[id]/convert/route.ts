@@ -1,0 +1,3 @@
+import { authorizeApi } from "@/lib/api/authorize";import { createClient } from "@/lib/supabase/server";
+export async function POST(_request:Request,context:{params:Promise<{id:string}>}){const auth=await authorizeApi("sales.approve");if("error" in auth)return auth.error;const {id}=await context.params;const supabase=await createClient();if(!supabase)return Response.json({error:"Service unavailable"},{status:503});const {data,error}=await supabase.rpc("convert_quotation_to_order",{quote_id:id});if(error)return Response.json({error:error.message},{status:400});return Response.json({orderId:data});}
+
